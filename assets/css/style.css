@@ -221,8 +221,6 @@ a { color: inherit; text-decoration: none; }
 .member { background: var(--ink); padding: 2rem 1.7rem; transition: background 0.25s ease; }
 .member:hover { background: var(--ink-3); }
 a.member { display: block; color: inherit; text-decoration: none; }
-.member__ig { display: block; margin-top: 0.9rem; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--ash); transition: color 0.2s ease; }
-.member:hover .member__ig, .member:focus-visible .member__ig { color: var(--blood); }
 .member__role { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blood); font-weight: 500; }
 .member__name { font-family: "Oswald"; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; font-size: 1.35rem; margin: 0.7rem 0 0.5rem; line-height: 1.1; }
 .member__inst { color: var(--ash); font-size: 0.9rem; letter-spacing: 0.03em; }
