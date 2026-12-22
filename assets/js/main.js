@@ -110,6 +110,7 @@
   var tracks = Array.prototype.slice.call(document.querySelectorAll('.track[data-src]'));
   if (!tracks.length) return;
 
+  var M_HOST = 'https://backbone-band.pages.dev/';
   var audio = new Audio();
   var current = null; // currently bound track element
 
@@ -150,6 +151,15 @@
     });
   });
 
+  // songs load from Cloudflare; if that fails, play the copy on this site
+  audio.addEventListener('error', function () {
+    var backup = current && current.getAttribute('data-backup');
+    if (!backup || audio.src.indexOf(M_HOST) !== 0) return;
+    var at = audio.currentTime;
+    audio.src = backup;
+    if (at) audio.currentTime = at;
+    audio.play();
+  });
   audio.addEventListener('play', function () {
     if (current) current.classList.add('playing');
   });
