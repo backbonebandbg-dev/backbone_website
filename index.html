@@ -3,13 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BACKBONE — Thrash / Heavy Metal</title>
-<meta name="description" content="BACKBONE — thrash / heavy metal band from Bulgaria. Bookings and events.">
+<title>BACKBONE — Thrash / Heavy Metal банда от София</title>
+<meta name="description" content="BACKBONE — траш / хеви метъл банда от София, България. Чуй първите ни песни, виж състава и концертите ни и ни покани за събитие.">
+<link rel="canonical" href="https://backbone.website/">
+<meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BACKBONE">
 <meta property="og:locale" content="bg_BG">
 <meta property="og:url" content="https://backbone.website/">
-<meta property="og:title" content="BACKBONE — Thrash / Heavy Metal">
+<meta property="og:title" content="BACKBONE — Thrash / Heavy Metal банда от София">
 <meta property="og:description" content="BACKBONE — траш / хеви метъл банда от България. Музика, концерти и контакти за участия.">
 <meta property="og:image" content="https://backbone.website/assets/img/share-preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -18,17 +20,89 @@
 <meta property="og:image:alt" content="BACKBONE на сцената в Club Live &amp; Loud, София, с логото на бандата">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://backbone.website/#website",
+   "name": "BACKBONE",
+   "url": "https://backbone.website/",
+   "inLanguage": [
+    "bg",
+    "en"
+   ],
+   "publisher": {
+    "@id": "https://backbone.website/#band"
+   }
+  },
+  {
+   "@type": "MusicGroup",
+   "@id": "https://backbone.website/#band",
+   "name": "BACKBONE",
+   "url": "https://backbone.website/",
+   "logo": "https://backbone.website/assets/img/logo.svg",
+   "image": [
+    "https://backbone.website/assets/img/band-2026.jpg",
+    "https://backbone.website/assets/img/share-preview.jpg"
+   ],
+   "description": "Траш / хеви метъл банда от София, България.",
+   "genre": [
+    "Thrash metal",
+    "Heavy metal"
+   ],
+   "foundingDate": "2024",
+   "email": "backbone.band.bg@gmail.com",
+   "location": {
+    "@type": "Place",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "София",
+     "addressCountry": "BG"
+    }
+   },
+   "sameAs": [
+    "https://www.facebook.com/profile.php?id=61567194346154",
+    "https://www.instagram.com/backbone__band",
+    "https://www.tiktok.com/@backbone_band"
+   ],
+   "member": [
+    {
+     "@type": "Person",
+     "name": "Martin Simeonov",
+     "sameAs": "https://www.instagram.com/martinsimeonov99/"
+    },
+    {
+     "@type": "Person",
+     "name": "Ivo Ignatov",
+     "sameAs": "https://www.instagram.com/mr.ivo.ignatov/"
+    },
+    {
+     "@type": "Person",
+     "name": "Kamen Milkov",
+     "sameAs": "https://www.instagram.com/km1nn/"
+    },
+    {
+     "@type": "Person",
+     "name": "Martina Ivanova",
+     "sameAs": "https://www.instagram.com/mmivanovaa/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
 <!-- NAV -->
 <nav class="nav">
   <a class="nav__logo" href="index.html" aria-label="BACKBONE home">
-    <img src="assets/img/logo.svg" alt="BACKBONE">
+    <img src="assets/img/logo.svg" width="1943" height="694" alt="BACKBONE">
   </a>
   <div class="nav__links">
     <a href="#about"><span data-lang-bg>За нас</span><span data-lang-en>About</span></a>
@@ -48,7 +122,7 @@
 <header class="hero">
   <div class="hero__bg"></div>
   <div class="hero__inner">
-    <img class="hero__logo" src="assets/img/logo.svg" alt="BACKBONE">
+    <h1><img class="hero__logo" src="assets/img/logo.svg" width="1943" height="694" alt="BACKBONE — траш / хеви метъл банда от София" data-bg="BACKBONE — траш / хеви метъл банда от София" data-en="BACKBONE — thrash / heavy metal band from Sofia"></h1>
     <p class="hero__tag">
       <span data-lang-bg>Thrash <b>/</b> Heavy Metal <b>—</b> България</span>
       <span data-lang-en>Thrash <b>/</b> Heavy Metal <b>—</b> Bulgaria</span>
@@ -80,7 +154,7 @@
       </div>
     </div>
     <div class="about__photo" data-reveal>
-      <img src="assets/img/band-2026.jpg" alt="BACKBONE" data-en="BACKBONE band" data-bg="Групата BACKBONE">
+      <img src="assets/img/band-2026.webp" srcset="assets/img/band-2026-640.webp 640w, assets/img/band-2026.webp 1080w" sizes="(max-width: 860px) min(92vw, 440px), 500px" width="1080" height="1540" loading="lazy" alt="Групата BACKBONE" data-en="BACKBONE band" data-bg="Групата BACKBONE">
     </div>
   </div>
 </section>
@@ -222,7 +296,7 @@
 
 <!-- FOOTER -->
 <footer class="footer">
-  <img src="assets/img/logo.svg" alt="BACKBONE">
+  <img src="assets/img/logo.svg" width="1943" height="694" alt="BACKBONE">
   <p>© <span id="yr"></span> BACKBONE — <span data-lang-bg>Всички права запазени.</span><span data-lang-en>All rights reserved.</span></p>
 </footer>
 

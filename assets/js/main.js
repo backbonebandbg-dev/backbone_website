@@ -15,7 +15,8 @@
     // update elements carrying data-en / data-bg text attributes (for attributes like alt/title)
     document.querySelectorAll('[data-en]').forEach(function (el) {
       var t = el.getAttribute('data-' + l);
-      if (t !== null) el.textContent = t;
+      if (t === null) return;
+      if (el.tagName === 'IMG') el.alt = t; else el.textContent = t;
     });
   }
 
@@ -38,9 +39,15 @@
   var burger = document.querySelector('.burger');
   var links = document.querySelector('.nav__links');
   if (burger && links) {
-    burger.addEventListener('click', function () { links.classList.toggle('open'); });
+    burger.setAttribute('aria-expanded', 'false');
+    burger.addEventListener('click', function () {
+      burger.setAttribute('aria-expanded', links.classList.toggle('open') ? 'true' : 'false');
+    });
     links.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () { links.classList.remove('open'); });
+      a.addEventListener('click', function () {
+        links.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
     });
   }
 })();
@@ -51,6 +58,9 @@
   if (!items.length) return;
   var box = document.createElement('div');
   box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Gallery');
   box.innerHTML =
     '<button class="lightbox__close" aria-label="Close">&times;</button>' +
     '<button class="lightbox__nav lightbox__nav--prev" aria-label="Previous">&#8249;</button>' +
@@ -60,17 +70,35 @@
   var img = box.querySelector('img');
   var idx = 0;
 
-  function open(i) { idx = i; img.src = items[idx].getAttribute('data-full'); box.classList.add('open'); }
-  function close() { box.classList.remove('open'); img.src = ''; }
-  function next(d) { idx = (idx + d + items.length) % items.length; img.src = items[idx].getAttribute('data-full'); }
+  function show(i) {
+    idx = (i + items.length) % items.length;
+    img.src = items[idx].getAttribute('data-full');
+    img.alt = items[idx].querySelector('img').alt;
+  }
+  function open(i) { show(i); box.classList.add('open'); box.querySelector('.lightbox__close').focus(); }
+  function close() { box.classList.remove('open'); img.removeAttribute('src'); items[idx].focus({ preventScroll: true }); }
+  function next(d) { show(idx + d); }
 
-  items.forEach(function (it, i) { it.addEventListener('click', function () { open(i); }); });
+  items.forEach(function (it, i) {
+    it.tabIndex = 0;
+    it.setAttribute('role', 'button');
+    it.addEventListener('click', function () { open(i); });
+    it.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+    });
+  });
   box.querySelector('.lightbox__close').addEventListener('click', close);
   box.querySelector('.lightbox__nav--prev').addEventListener('click', function (e) { e.stopPropagation(); next(-1); });
   box.querySelector('.lightbox__nav--next').addEventListener('click', function (e) { e.stopPropagation(); next(1); });
   box.addEventListener('click', function (e) { if (e.target === box) close(); });
   document.addEventListener('keydown', function (e) {
     if (!box.classList.contains('open')) return;
+    if (e.key === 'Tab') { // keep focus inside the open photo viewer
+      var btns = Array.prototype.slice.call(box.querySelectorAll('button'));
+      var at = btns.indexOf(document.activeElement);
+      e.preventDefault();
+      btns[(at + (e.shiftKey ? -1 : 1) + btns.length) % btns.length].focus();
+    }
     if (e.key === 'Escape') close();
     if (e.key === 'ArrowRight') next(1);
     if (e.key === 'ArrowLeft') next(-1);
@@ -158,8 +186,11 @@
     entries.forEach(function (en) {
       if (en.isIntersecting) { en.target.style.opacity = 1; en.target.style.transform = 'none'; io.unobserve(en.target); }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
+  // Any visible part triggers the fade-in. A percentage threshold never fires
+  // for blocks much taller than a phone screen, which left them invisible.
   els.forEach(function (el) {
+    if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen
     el.style.opacity = 0; el.style.transform = 'translateY(28px)';
     el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
     io.observe(el);
