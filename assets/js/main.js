@@ -8,7 +8,6 @@
 
   function setLang(l) {
     document.documentElement.setAttribute('lang', l);
-    try { localStorage.setItem('bb-lang', l); } catch (e) {}
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-set-lang') === l);
     });
@@ -22,11 +21,34 @@
 
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-set-lang]');
-    if (btn) { setLang(btn.getAttribute('data-set-lang')); }
+    if (!btn) return;
+    var l = btn.getAttribute('data-set-lang');
+    setLang(l);
+    // remembered only when the visitor picks a language (see privacy.html)
+    try { localStorage.setItem('bb-lang', l); } catch (e) {}
   });
 
   window.__setLang = setLang;
 })();
+
+/* ---------- Footer year ---------- */
+(function () {
+  var yr = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
+})();
+
+/* ---------- YouTube: nothing loads from Google before a click ---------- */
+document.querySelectorAll('.yt[data-yt]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt') + '?autoplay=1';
+    f.title = btn.getAttribute('data-yt-title');
+    f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    f.allowFullscreen = true;
+    btn.replaceWith(f);
+    f.focus();
+  });
+});
 
 /* ---------- Nav scroll + burger ---------- */
 (function () {

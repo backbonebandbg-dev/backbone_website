@@ -590,8 +590,12 @@
       </div>
 
       <div class="event__video">
-        <iframe src="https://www.youtube.com/embed/uxcNM_4CfEs" title="BACKBONE — Белене" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <button class="yt" type="button" data-yt="uxcNM_4CfEs" data-yt-title="BACKBONE — Белене">
+          <img src="assets/img/events/belene-2025-06-02-thumb.webp" width="600" height="400" alt="" loading="lazy">
+          <span class="yt__label"><span data-lang-bg>Пусни видеото от YouTube</span><span data-lang-en>Play the YouTube video</span></span>
+        </button>
       </div>
+      <p class="yt-note"><span data-lang-bg>Видеото се зарежда от YouTube (Google) едва когато го пуснеш. <a href="privacy.html">Поверителност</a></span><span data-lang-en>The video loads from YouTube (Google) only when you press play. <a href="privacy.html">Privacy</a></span></p>
     </article>
 
     <article class="event" data-reveal>
@@ -867,9 +871,10 @@
 <footer class="footer">
   <img src="assets/img/logo.svg" width="1943" height="694" alt="BACKBONE">
   <p>© <span id="yr"></span> BACKBONE — <span data-lang-bg>Всички права запазени.</span><span data-lang-en>All rights reserved.</span></p>
+  <p class="footer__note"><span data-lang-bg>Автор си на снимка или видео тук или си на някоя от тях? <a href="mailto:backbone.band.bg@gmail.com">Пиши ни</a> и ще добавим името ти или ще ги махнем.</span><span data-lang-en>Did you take a photo or video here, or are you in one? <a href="mailto:backbone.band.bg@gmail.com">Write to us</a> and we'll credit you or take it down.</span></p>
+  <p class="footer__links"><a href="privacy.html"><span data-lang-bg>Поверителност</span><span data-lang-en>Privacy</span></a></p>
 </footer>
 
-<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 <script src="assets/js/main.js"></script>
 <!-- Visitor counter: Cloudflare Web Analytics, no cookies -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c17ec08b4e8d4350a8200cba442cb882"}'></script>
